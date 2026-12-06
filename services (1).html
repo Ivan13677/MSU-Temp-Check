@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services - Campus Temperature Service</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <a class="brandbar" href="index.html" aria-label="MSU Management and Science University - home">
+      <img class="logo" src="Logo.jpg" alt="MSU Management and Science University logo">
+    </a>
+
+    <h1 class="page-title">Check temperature</h1>
+    <p class="sub">Choose a campus location or type its name.</p>
+
+    <div id="finder">
+      <div class="search">
+        <label for="place" class="sr-only">Campus location</label>
+        <input id="place" type="text" list="places" placeholder="e.g. Library" autocomplete="off">
+        <datalist id="places"></datalist>
+        <button id="search" type="button">Check</button>
+      </div>
+      <p id="message" role="status"></p>
+      <div id="map" class="map" aria-label="Campus locations"></div>
+    </div>
+
+    <section id="stage" class="stage" hidden>
+      <button id="back" type="button" class="back">&lsaquo; Back</button>
+      <h2 id="name"></h2>
+      <p id="updated" class="muted"></p>
+      <b id="temp" class="big-temp"></b>
+      <span id="status" class="tag"></span>
+
+      <div class="info">
+        <div><span>Humidity</span><b id="humidity"></b></div>
+        <div><span>Open hours</span><b id="hours"></b></div>
+        <div><span>Air-conditioning</span><b id="aircond"></b></div>
+      </div>
+      <p id="tip" class="tip"></p>
+    </section>
+    <p class="note">Cool: below 22 &middot; Comfortable: 22 - 25.9 &middot; Warm: 26 - 28.9 &middot; Hot: 29 or above. Sample data for demonstration.</p>
+
+    <section class="card service-card">
+      <h2>Support topics</h2>
+      <ul>
+        <li><strong>Room too hot or too cold:</strong> report a classroom, lab or office with uncomfortable temperature.</li>
+        <li><strong>Air-conditioning not working:</strong> report a broken or noisy air-conditioner.</li>
+        <li><strong>Wrong temperature reading:</strong> tell us if the temperature shown looks incorrect.</li>
+        <li><strong>Suggest a new location:</strong> ask for another campus place to be added.</li>
+      </ul>
+      <p>To send a request, use the <a href="contact.html">Contact page</a>.</p>
+    </section>
+
+    <section class="card service-card">
+      <h2>Sample service hours</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Sample service hours for campus support</caption>
+          <thead>
+            <tr><th>Service</th><th>Days</th><th>Time</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Temperature help desk</td><td>Monday - Friday</td><td>9:00 am - 5:00 pm</td></tr>
+            <tr><td>Facilities and air-conditioning</td><td>Monday - Friday</td><td>8:00 am - 6:00 pm</td></tr>
+            <tr><td>Library support counter</td><td>Monday - Saturday</td><td>8:00 am - 10:00 pm</td></tr>
+            <tr><td>Hostel maintenance</td><td>Every day</td><td>24 hours</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <nav class="tabbar" aria-label="Main navigation">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="services.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0z"/></svg>Services</a>
+    <a href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</a>
+  </nav>
+  <script type="module" src="firebase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
